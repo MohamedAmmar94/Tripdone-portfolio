@@ -1,253 +1,201 @@
-# TripDone
+# TripDone — Travel & Tourism Booking Platform
 
-منصة متكاملة لحجز وإدارة الخدمات السياحية وخدمات السفر داخل المملكة العربية السعودية والخارج. يوفر المشروع واجهة إدارة إدارية لإضافة ومراقبة الخدمات، وواجهات API مخصصة لتطبيقات العملاء، مع دورة كاملة من اختيار الخدمة إلى الطلب والفوترة والدفع والتواصل والدعم.
+A multi-service travel and tourism platform built to simplify booking and managing travel-related services in Saudi Arabia and internationally.
 
-> المشروع مبني باستخدام Laravel 10 ويعمل على قاعدة بيانات MySQL مع Redis وبيئات Docker جاهزة للتشغيل والتطوير.
+TripDone brings multiple service categories under one platform, supported by a Laravel backend, RESTful APIs, an administrative dashboard, payment integrations, and background processing.
 
-## نظرة عامة
+> **Repository Scope:** This repository contains project documentation and application screenshots for portfolio and presentation purposes. The application source code is not included.
 
-يدير TripDone خدمات السفر المتعددة من خلال لوحة تحكم إدارية وRESTful API، ومنها:
+## Project Overview
 
-- حجز المطاعم ومواعيد الزيارات والخدمات الشخصية.
-- تأجير السيارات وأنواع وماركات وموديلات السيارات.
-- خدمات المطار من الاستقبال والتوديع إلى الخدمات الإضافية.
-- خدمات التأشيرات وحجز الجوازات والأوراق المطلوبة.
-- الرحلات البحرية والوجهات والخدمات البحرية.
-- خدمات VIP والوجهات وأنواع الخدمات.
-- خدمات العناية الشخصية وخدمات التسوق الشخصي.
-- باقات eSIM للمستخدمين والدول المتعددة.
-- إدارة الشات المرتبط بالطلبات والإشعارات والتنبيهات.
-- إنشاء الفواتير وحساب الرسوم والتكاليف والضريبة والتأمين.
-- تسجيل ومعالجة الدفعات الإلكترونية والاسترداد.
-- إدارة الدول والمدن والمطارات والأكواد والقوالب الديناميكية.
+TripDone provides a unified platform for managing different travel and lifestyle services, including:
 
-## التقنيات المستخدمة
+- Restaurant reservations and personal services.
+- Car rentals with vehicle selection and booking schedules.
+- Airport pickup, drop-off, and additional airport services.
+- Visa services and document submission workflows.
+- Marine trips, destinations, and yacht-related services.
+- VIP services and personalized experiences.
+- Personal care and shopping services.
+- International eSIM packages.
+- Order-related chat, notifications, and customer support.
+- Invoicing, payment processing, and refunds.
 
-### Backend
+## Application Showcase
 
-- PHP 8.1+
-- Laravel 10
-- Laravel Sanctum للمصادقة بالـAPI
-- Eloquent ORM وMigrations
-- Laravel Queues والـJobs
-- Laravel Telescope للمراقبة والتتبع
-- Laravel Charts وتقارير لوحة الإدارة
-- Spatie Media Library لإدارة الملفات والصور
-- Yajra DataTables
-- DomPDF وmPDF لإنشاء وتصدير الفواتير
-- PHPUnit للاختبارات
+The following screenshots demonstrate selected customer-facing application screens.
 
-### Frontend
-
-- Blade Templates
-- JavaScript وCSS
-- Bootstrap من القوالب الإدارية
-- Axios
-- Vite
-- CKEditor والوسائط داخل لوحة الإدارة
-
-### الخدمات والتكاملات الخارجية
-
-- Firebase Authentication وFirebase App Check
-- Google/Firebase وFirestore
-- TAP Payments للدفع والاسترداد والاستعلام عن حالة المعاملات
-- Tajawal/eSIM API لمزامنة الدول والباقات وإنشاء الطلبات
-- Pusher للإشعارات والبث المباشر
-- SMTP لإرسال الإيميلات والفواتير
-- QR Codes للمحتوى والطلبات
-
-### البنية التحتية
-
-- Docker وDocker Compose
-- Apache
-- MySQL 8
-- Redis
-- phpMyAdmin
-
-## أهم الوحدات
-
-| الوحدة | المسؤولية |
+| Welcome Screen | Travel Services |
 |---|---|
-| إدارة المستخدمين والعملاء والأدوار والصلاحيات | التحكم في الوصول وتنظيم مستخدمي لوحة الإدارة |
-| الخدمات والدول والمدن والمطارات | إدارة الكتالوجات والبيانات الأساسية |
-| الطلبات | توحيد ودعم أنواع الطلبات المختلفة ودورة حياتها |
-| المطاعم والسيارات والمطار والفنادق والصالونات | إدارة الموردين والخدمات والأسعار والطلبات الخاصة |
-| التأشيرات والرحلات البحرية وVIP | تجهيز نماذج إضافية وخطوات أسئلة ديناميكية |
-| eSIM | مزامنة الدول والباقات مع المزود وإدارة تسعير وطلبات eSIM |
-| الفواتير والمدفوعات | حساب الفاتورة وإنشاء جلسات الدفع ومتابعة الحالات والاسترداد |
-| الإشعارات والشات | التواصل بين العميل والإدارة داخل تفاصيل الطلب |
-| التقارير والإحصائيات | متابعة الأداء والطلبات والمبيعات وحالات الدفع |
+| <img src="assets/screenshots/start.webp" width="240" alt="TripDone welcome screen"/> | <img src="assets/screenshots/services.webp" width="240" alt="TripDone travel services"/> |
 
-## البنية المعمارية
-
-- يعتمد المشروع على نمط MVC الخاص بـLaravel.
-- توجد وحدات من الخدمات في `app/Services` لفصل منطق الدفع والفواتير والتقييم ومزود eSIM والتطبيقات الخارجية.
-- تستخدم الAPI مصادقة Laravel Sanctum وتحفظ التوكنات وتتحكم في بيانات العميل.
-- يتم فصل بعض أسعار الفواتير والحسابات عبر Factory وStrategy pattern، مثل حساب فاتورة التأشيرة والمطعم وتأجير السيارات وeSIM والمطار.
-- تستخدم الـJobs والـQueues لمتابعة الدفعات وإرسال الإشعارات والعمليات الخلفية.
-- يدعم النظام اللغة والتوطين عبر Middleware مخصص للـAPI.
-
-## التحديات التي تم التعامل معها
-
-### تنوع أنواع الطلبات
-
-لكل خدمة من المطاعم والسيارات والمطار والتأشيرات وeSIM وVIP متطلبات وأسئلة ومعلومات مختلفة. تم التعامل معها عن طريق نماذج خاصة لكل طلب، وربطها بنموذج الطلب الأساسي، مع حفظ الإجابات والملفات والبيانات المرتبطة بشكل مرن.
-
-### تكامل مزودي الدفع والخدمات
-
-اعتمدت العمليات على مزودين خارجيين هما TAP وTajawal/eSIM. تطلب ذلك إدارة مفاتيح بيئة الاختبار والإنتاج، وحالات الخطأ والاستجابات، وإضافة Logging واضح، ومنع تكرار طلبات الدفع أو إنشاء الطلب لدى المزود.
-
-### حالات الدفع والفواتير
-
-يمكن أن تمر المعاملة بحالات ناجحة أو معلقة أو فاشلة أو مستردة. تم فصل التحقق من حالة الدفع عن اكتمال الطلب حتى يتم تحديث الفاتورة والمعاملات والـemails بصورة آمنة.
-
-### مزامنة بيانات eSIM
-
-تتغير الدول والباقات والعروض لدى مزود eSIM بمرور الوقت. لذلك تم بناء مزامنة للدول والباقات مع تتبع حالة المزود، إضافة الأسعار والرسوم، وتعطيل الحزم القديمة بدل حذفها بشكل مفاجئ.
-
-### المصادقة والأمان
-
-تم استخدام Sanctum لحماية API الخاص بالعميل، Firebase App Check للتحقق من هوية التطبيق، والتحكم في بعض العمليات الحساسة عبر throttle وJWT وحماية المسارات الإدارية.
-
-### التعقيد التشغيلي والتوسع
-
-تم استخدام Docker وMySQL وRedis وقاعدة Jobs منفصلة لتسهيل تشغيل المشروع والتعامل مع العمليات الخلفية، مع فصل إعدادات البيئة والمفاتيح عن الكود قدر الإمكان.
-
-## المهارات المكتسبة
-
-- تصميم RESTful APIs قابلة للصيانة والتوسعة.
-- بناء لوحة إدارة كاملة باستخدام Laravel وBlade.
-- تصميم علاقات قاعدة بيانات ومعقدة باستخدام Eloquent وMigrations.
-- تنفيذ مصادقة متعددة السيناريوهات باستخدام Sanctum وFirebase.
-- دمج بوابات الدفع ومزودي الخدمات الخارجية.
-- إدارة eSIM والمنتجات المتغيرة ديناميكياً.
-- بناء مدفوعات وفواتير وحالات إعادة حساب وتسليم.
-- العمل بالخدمات الوظيفية والـJobs والـQueues والإشعارات.
-- كتابة اختبارات Feature وBrowser.
-- تشغيل Laravel داخل بيئة Docker متعددة الخدمات.
-- التعامل مع السجل والتتبع وأخطاء التكامل الخارجي.
-- الحفاظ على فصل الاهتمامات عبر Services وCalculators وFactories وTraits.
-
-## هيكل المجلدات الأساسي
-
-```text
-app/
-  Http/Controllers/          # Controllers للـAPI ولوحة الإدارة
-  Models/                    # نماذج Eloquent والعلاقات
-  Services/                  # الدفعات والفواتير والتقييم وeSIM وFirebase
-  Jobs/                      # عمليات التنفيذ الخلفية
-  Rules/                     # قواعد التحقق الخاصة
-  Traits/                    # وظائف مشتركة
-config/                      # إعدادات Laravel والخدمات الخارجية
-database/
-  migrations/                # بنية قاعدة البيانات
-  seeders/                   # بيانات البداية والاختبار
-  factories/                 # بيانات الاختبار
-resources/views/             # واجهات لوحة الإدارة بـBlade
-routes/
-  api.php                    # نقاط API الخاصة بالعميل والإصدار
-  web.php                    # مسارات لوحة الإدارة والجلسات
-tests/
-  Feature/                   # اختبارات منطقية وAPI
-  Browser/                   # اختبارات واجهات متعددة
-docker/                      # إعدادات PHP وApache وSupervisor
-public/                      # الملفات العامة والصور والAssets
-```
-
-## المتطلبات
-
-- PHP 8.1 أو أحدث
-- Composer 2
-- Node.js وnpm
-- Docker وDocker Compose
-- MySQL 8 عند التشغيل خارج Docker
-
-## التشغيل باستخدام Docker
-
-```bash
-cp .env.example .env
-docker compose up --build -d
-docker compose exec tripdone_app composer install
-docker compose exec tripdone_app php artisan key:generate
-docker compose exec tripdone_app php artisan migrate
-docker compose exec tripdone_app npm install
-docker compose exec tripdone_app npm run dev
-```
-
-التطبيق يعمل افتراضياً على:
-
-- التطبيق: `http://localhost:8000`
-- phpMyAdmin: `http://localhost:8080`
-
-قواعد البيانات داخل Docker:
-
-- Host داخل الحاويات: `tripdone_db`
-- قاعدة البيانات: `trip_done`
-- المنفذ خارج Docker: `3311`
-
-## التشغيل المحلي بدون Docker
-
-```bash
-composer install
-npm install
-cp .env.example .env
-php artisan key:generate
-php artisan migrate
-npm run dev
-php artisan serve
-```
-
-قم بتحديث إعدادات قاعدة البيانات والـRedis والـSMTP والخدمات الخارجية داخل `.env`.
-
-## المتغيرات المهمة
-
-| المتغير | الاستخدام |
+| Restaurant Booking | Car Rental Booking |
 |---|---|
-| `DB_*` | إعدادات الاتصال بـMySQL |
-| `BROADCAST_DRIVER` و`PUSHER_*` | الإشعارات والبث المباشر |
-| `FIREBASE_PROJECT_ID` و`FIREBASE_CREDENTIALS` | تكامل Firebase |
-| `TAP_MODE` و`TAP_SECRET_KEY_*` و`TAP_CURRENCY_*` | بيئة TAP والدفع |
-| `ESIM_MODE` و`ESIM_API_URL_*` و`ESIM_API_Token_*` | مزود eSIM |
-| `MAIL_*` | إرسال الإيميلات والإشعارات |
-| `RECAPTCHA_*` | حماية النماذج |
+| <img src="assets/screenshots/restaurants.webp" width="240" alt="Restaurant discovery and booking"/> | <img src="assets/screenshots/rent%20form.webp" width="240" alt="Car rental booking form"/> |
 
-## API
+## Platform Capabilities
 
-تعتمد نقاط الـAPI الخاصة بالعميل على المسار الأساسي:
+### Customer Application & APIs
 
-```text
-/api/v1/client
+- Customer authentication and profile management.
+- Browsing travel services and destinations.
+- Restaurant discovery and reservation workflows.
+- Car rental requests and scheduling.
+- Airport, visa, marine, and VIP service requests.
+- eSIM package discovery and ordering.
+- Dynamic order information and document submission.
+- Invoices, payment status tracking, and refunds.
+- Order-related chat and notifications.
+
+### Administrative Management
+
+- Customer, user, role, and permission management.
+- Service catalogs, destinations, countries, cities, and airports.
+- Management of different service categories and their pricing.
+- Order lifecycle and booking management.
+- eSIM packages and provider synchronization.
+- Invoice and payment monitoring.
+- Reports, analytics, and operational dashboards.
+
+## Backend Engineering Contributions
+
+The backend was built with Laravel and organized around reusable services and domain-specific business logic.
+
+Key engineering areas included:
+
+- Designing RESTful APIs for customer-facing applications.
+- Supporting multiple service types through a unified order structure.
+- Implementing service-specific validation and data handling.
+- Integrating external payment and eSIM providers.
+- Building invoice calculation and payment lifecycle handling.
+- Implementing background jobs and queue-based processing.
+- Managing authentication and API access control.
+- Separating business logic through Services, Factories, and Strategy-based calculators.
+
+## Key Technical Challenges & Solutions
+
+### 1. Handling Multiple Service Types
+
+Different services such as restaurants, car rentals, airport transfers, visas, marine trips, and eSIM require different fields, validation rules, and workflows.
+
+The system uses a shared order structure while keeping service-specific request data and processing logic separate. This makes it possible to support different booking experiences without forcing every service into the same data model.
+
+### 2. Flexible Invoice Calculation
+
+Each service can have its own pricing rules and additional charges.
+
+Factory and Strategy patterns were used to separate invoice calculation logic for services such as:
+
+- Visa bookings.
+- Restaurant reservations.
+- Car rentals.
+- eSIM packages.
+- Airport services.
+
+This keeps pricing logic isolated and makes it easier to extend the platform with additional service categories.
+
+### 3. Payment Lifecycle & Transaction Handling
+
+Payment operations can have different states, including successful, pending, failed, and refunded.
+
+The payment verification process was separated from order completion to ensure that invoices, transactions, and related notifications are updated according to the payment result.
+
+The integration also includes payment status checks, logging, error handling, and safeguards against duplicate provider requests.
+
+### 4. External Provider Integrations
+
+The platform integrates with external services, including:
+
+- **TAP Payments:** Payment processing, refunds, and transaction status verification.
+- **Tajawal / eSIM API:** Synchronizing supported countries and packages, managing pricing, and creating eSIM orders.
+
+Provider integrations were organized into dedicated service layers to isolate external API communication from the core application logic.
+
+### 5. eSIM Package Synchronization
+
+eSIM package availability and provider data can change over time.
+
+A synchronization process was implemented to retrieve countries and packages, update pricing and fees, track provider availability, and deactivate outdated packages instead of unexpectedly deleting them.
+
+### 6. Authentication & API Security
+
+The platform uses multiple security mechanisms depending on the integration and use case:
+
+- Laravel Sanctum for customer API authentication.
+- Firebase Authentication and Firebase App Check integrations.
+- Protected routes and request throttling.
+- Middleware for API access control and localization.
+
+### 7. Background Processing & Notifications
+
+Laravel Jobs and Queues are used for asynchronous operations such as payment follow-ups and notification delivery.
+
+Redis supports queue and caching operations, while Pusher and Firebase integrations provide real-time and push notification capabilities.
+
+## Technical Architecture
+
+The application follows Laravel's MVC architecture, with dedicated services for business operations and external integrations.
+
+```mermaid
+flowchart TD
+    A[Customer Mobile Application] --> B[RESTful API]
+    C[Admin Dashboard] --> D[Laravel Web Application]
+
+    B --> E[Authentication & Middleware]
+    E --> F[Controllers & Validation]
+    D --> F
+
+    F --> G[Business Services]
+    G --> H[Order Management]
+    G --> I[Invoice & Payment Calculators]
+    G --> J[External Provider Services]
+
+    H --> K[(MySQL)]
+    I --> K
+    J --> L[TAP Payments]
+    J --> M[Tajawal eSIM API]
+
+    G --> N[Laravel Jobs & Queues]
+    N --> O[(Redis)]
+    N --> P[Firebase / Pusher]
 ```
 
-نقاط API المتاحة تغطي تسجيل العميل، تعديل الملف الشخصي، عرض الخدمات والمواقع، إنشاء وتحديث الطلبات، الفواتير والدفع، الشات والإشعارات، والتقييمات.
+## Technology Stack
 
-المسارات التي تتطلب تسجيل الدخول محمية بـLaravel Sanctum. كذلك يمكن حماية نقاط تسجيل الدخول وOTP عبر Firebase App Check عند تفعيل Middleware المناسب.
+| Category | Technologies |
+|---|---|
+| Backend | PHP 8.1+, Laravel 10 |
+| API & Authentication | REST APIs, Laravel Sanctum, Firebase Authentication, Firebase App Check |
+| Database | MySQL 8, Eloquent ORM, Migrations |
+| Caching & Queues | Redis, Laravel Queues, Jobs |
+| Architecture & Design | MVC, Service Layer, Factory Pattern, Strategy Pattern |
+| Payments | TAP Payments |
+| External Integrations | Tajawal eSIM API, Firebase, Firestore, Pusher, SMTP |
+| Admin & Frontend | Blade, JavaScript, Bootstrap, Axios, Vite |
+| Media & Documents | Spatie Media Library, DomPDF, mPDF |
+| Monitoring & Reporting | Laravel Telescope, Laravel Charts |
+| Testing | PHPUnit, Feature Tests, Browser Tests |
+| Infrastructure | Docker, Docker Compose, Apache, Supervisor |
 
-## الاختبارات
+## Engineering Highlights
 
-تشغيل مجموعة الاختبارات:
+- Designed APIs for a multi-service booking platform.
+- Implemented reusable service-specific business logic.
+- Integrated payment gateways and external service providers.
+- Built flexible invoice calculation strategies.
+- Handled payment states, verification, and refunds.
+- Implemented eSIM package synchronization.
+- Used asynchronous jobs for background operations.
+- Applied authentication, authorization, and request protection.
+- Worked with Docker-based development environments.
+- Added automated tests for important application workflows.
 
-```bash
-php artisan test
-```
+## Repository Information
 
-أو باستخدام PHPUnit:
+This repository is intended to showcase the TripDone project through its documentation, architecture overview, technical challenges, and application screenshots.
 
-```bash
-./vendor/bin/phpunit
-```
+The production application source code is not included in this repository.
 
-تحتوي المشروع على اختبارات Feature لاختبارات الدفع والطلبات والمطاعم، واختبارات Browser لجوانب إدارة المستخدمين والخدمات والسيارات والقوالب الإدارية.
+---
 
-## الأمان قبل رفع المشروع على GitHub
-
-- تأكد أن ملف `.env` وغير مرفوع، وأنه مضاف إلى `.gitignore`.
-- استبدل جميع المفاتيح والTokens التجريبية أو الفعلية بمتغيرات وهمية.
-- أعد تدوير أي مفاتيح تم استخدامها داخل المستودع أو ملفات البيئة السابقة.
-- لا ترفع Firebase credential JSON أو مفاتيح خاصة أو كلمات مرور SMTP.
-- استخدم GitHub Secret Scanning أو أدوات مراجعة الأسرار قبل النشر.
-- فعّل وضع الاختبار أولاً عند تشغيل التكاملات الخارجية.
-
-## الترخيص
-
-المشروع مبني على Laravel. راجع ملف الحزم وإعدادات الترخيص قبل الاستخدام التجاري أو إعادة نشر المشروع.
+**TripDone** — A multi-service travel booking platform powered by Laravel.
